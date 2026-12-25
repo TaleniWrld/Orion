@@ -27,6 +27,7 @@ function usePlan(persistQueue = false) {
     if (JSON.stringify(current) !== JSON.stringify(plan.queue)) {
       update({ studyQueue: plan.queue })
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [persistQueue, data.courses.length, data.studyQueue, plan.queue])
   return { plan, now }
 }

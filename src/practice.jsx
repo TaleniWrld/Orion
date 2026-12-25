@@ -3,7 +3,6 @@ import { Plus, BookOpen, Pause, Pencil, Play, Timer, Trash2, X, CheckCircle2, Cl
 import { useDashboard, uid, put, percent, todayString, dayLabel } from './model'
 import { progress } from './semester-tools'
 import { reviewCard, archived } from './academics'
-import { renderMarkdown } from './notes.js'
 
 const simKey = 'studyhall:exam-sim'
 
@@ -153,6 +152,7 @@ export function PracticeEditor({ kind, item, topic = '', resource, prefill }) {
       topic: prefill?.topic ?? topic,
       front: prefill?.front ?? (topic ? 'Explain ' + topic + ' in your own words.' : ''),
       back: prefill?.back ?? '',
+      ...(prefill?.noteId ? { noteId: prefill.noteId } : {}),
       gap: 0, reviews: 0, due: todayString(),
     } : {
       paper: prefill?.paper ?? resource?.title ?? '',
@@ -277,8 +277,15 @@ function ActiveExamPanel() {
 
 export function Practice() {
   const { data, course, open, update, choose, go, examSim } = useDashboard()
+  const [renderMd, setRenderMd] = useState(null)
+  useEffect(() => {
+    let alive = true
+    import('./notes.js').then(m => { if (alive) setRenderMd(() => m.renderMarkdown) })
+    return () => { alive = false }
+  }, [])
   const [papers, setPapers] = useState(Boolean(examSim?.sim))
-  useEffect(() => { if (examSim?.sim) setPapers(true) }, [examSim?.sim?.id])
+  const simId = examSim?.sim?.id
+  useEffect(() => { if (simId) setPapers(true) }, [simId])
   const [answer, flip] = useState(false)
   const [again, queue] = useState([])
   const [filter, setFilter] = useState('')
@@ -337,9 +344,13 @@ export function Practice() {
             {[...new Set((data.cards || []).filter(c => c.courseId === course.id && c.topic).map(c => c.topic))].map(t => <option key={t}>{t}</option>)}</select></div>
         {current ? <div className="recall">
           <small>{current.topic || course.name}</small>
-          <div className="recall-math" dangerouslySetInnerHTML={{ __html: renderMarkdown(current.front) }}/>
+          {current.noteId && (() => {
+            const source = (data.notes || []).find(n => n.id === current.noteId)
+            return source ? <button type="button" className="text-link" onClick={() => go('Notes', { noteId: source.id })}>From note: {source.title || 'Untitled note'}</button> : null
+          })()}
+          <div className="recall-math" dangerouslySetInnerHTML={renderMd ? { __html: renderMd(current.front) } : undefined}>{renderMd ? null : current.front}</div>
           {!answer ? <button className="primary" onClick={() => flip(true)}>Reveal answer</button> : <>
-            <div className="recall-answer" dangerouslySetInnerHTML={{ __html: renderMarkdown(current.back) }}/>
+            <div className="recall-answer" dangerouslySetInnerHTML={renderMd ? { __html: renderMd(current.back) } : undefined}>{renderMd ? null : current.back}</div>
             <div className="ratings">{['again', 'hard', 'good', 'easy'].map(r => {
               const next = reviewCard(current, r, today)
               return <button key={r} className="outline" onClick={() => {

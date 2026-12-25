@@ -33,7 +33,7 @@ export function useAlerts(data, silent=false) {
       window.removeEventListener('studyhall-notifications', nativeStatus)
       window.removeEventListener('focus', refresh)
     }
-  }, [])
+  }, [silent])
   useEffect(() => {
     if (silent) return
     if (nativeBridge) {
@@ -74,7 +74,7 @@ export function useAlerts(data, silent=false) {
     const timer = setInterval(tick, 15000)
     document.addEventListener('visibilitychange', tick)
     return () => { clearInterval(timer); document.removeEventListener('visibilitychange', tick) }
-  }, [data, permission])
+  }, [data, permission, alerts.enabled, silent])
   async function request() {
     if (silent) return
     if (nativeBridge) nativeBridge.postMessage({action:'request'})
