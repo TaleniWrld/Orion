@@ -1,0 +1,17 @@
+{
+  "name": "Orion",
+  "short_name": "Orion",
+  "description": "A private semester planner, course library and gradebook.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3f7fb",
+  "theme_color": "#071b31",
+  "shortcuts": [{"name":"Today’s widgets","url":"./?widgets"},{"name":"Interactive demo","url":"./?demo"}],
+  "icons": [
+    {"src":"./icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+    {"src":"./icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"},
+    {"src":"./icon-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}
+  ]
+}

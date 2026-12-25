@@ -1,0 +1,13 @@
+node_modules
+dist
+output
+.git
+.env*
+*.private.*
+.studyhall-data
+.playwright-cli
+*.zip
+*.pdf
+*.doc*
+*.course.json
+*backup*

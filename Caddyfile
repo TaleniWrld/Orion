@@ -1,0 +1,3 @@
+{$STUDYHALL_DOMAIN} {
+  reverse_proxy studyhall:8787
+}

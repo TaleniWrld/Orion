@@ -1,0 +1,437 @@
+:root {
+  font-family: 'DM Sans Variable', Arial, sans-serif;
+  --ink: #0b233c;
+  --secondary: #40566c;
+  --muted: #5d7083;
+  --line: #dce6ee;
+  --accent-text: #00699b;
+  --accent-strong: #074e73;
+  --tint: #e1f4ff;
+  --bg: #f3f7fb;
+  --sidebar: clamp(226px, 17.6vw, 264px);
+  --pad: clamp(24px, 3.1vw, 54px);
+  --gap: 22px;
+  --card: clamp(20px, 1.8vw, 30px);
+  color: var(--ink);
+  background: var(--bg);
+  font-size: 14px;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+}
+* { box-sizing: border-box }
+body, h1, h2, h3, p, ul, dl, dd { margin: 0 }
+body:has(dialog[open]) { overflow: hidden }
+h1, h2, h3, b, strong { font-weight: 680 }
+h1 { font-size: 30px; line-height: 1.12; letter-spacing: -.042em; overflow-wrap: anywhere }
+h2 { font-size: 18px; letter-spacing: -.035em; display: flex; align-items: center; gap: 9px }
+h3 { font-size: 16px; letter-spacing: -.022em }
+p { line-height: 1.55 }
+small, .muted, .hint { font-size: 13px; font-weight: 450; color: var(--muted) }
+button, a, input, textarea, select { font: inherit; color: inherit; -webkit-tap-highlight-color: transparent }
+button, a { cursor: pointer; text-decoration: none; transition: color .15s, background-color .15s, border-color .15s, box-shadow .15s }
+button { padding: 0; background: none; border: 0; display: inline-flex; justify-content: center; align-items: center; gap: 8px; font-weight: 570; line-height: 1.3; letter-spacing: -.012em }
+button:disabled { opacity: .56; cursor: default }
+button:hover:not(:disabled), a:hover { color: var(--accent-text) }
+:focus-visible { outline: 3px solid var(--accent-text); outline-offset: 3px }
+svg { display: block; flex: none; stroke-width: 1.8 }
+input, textarea, select { border: 1px solid var(--line); background: var(--surface); border-radius: 8px; min-width: 0; padding: 10px 11px; width: 100%; font-size: 14px; font-weight: 450 }
+input:focus, textarea:focus, select:focus { outline: none; border-color: var(--accent-text); box-shadow: 0 0 0 3px var(--tint) }
+select { width: auto; max-width: 100%; cursor: pointer }
+textarea { resize: vertical; display: block; line-height: 1.5 }
+input::placeholder, textarea::placeholder { color: #9194a8 }
+input:disabled { background: var(--bg) }
+input[type=checkbox] { width: 16px; height: 16px; margin: 0 }
+input[type=checkbox], input[type=range] { accent-color: var(--accent-text); cursor: pointer }
+input[type=range] { padding: 0 }
+label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600 }
+label select { width: 100% }
+label.checkbox { flex-direction: row; align-items: center; gap: 10px; font-weight: 500 }
+.checkbox input { flex-shrink: 0 }
+.icon { width: 32px; height: 32px; flex: none; border-radius: 8px; color: var(--secondary) }
+.icon svg { max-width: 19px; max-height: 19px }
+.icon:hover:not(:disabled) { background: var(--tint) }
+.actions, .form-actions { display: flex; align-items: center; gap: 10px }
+.primary, .outline, .soft, .danger, .hero-action { padding: 0 15px; min-height: 39px; font-size: 14px; border-radius: 9px; white-space: nowrap; font-weight: 620 }
+.primary, .danger { background: var(--accent-text); box-shadow: 0 1px 2px #0b172619, inset 0 1px 0 #ffffff18; color: white }
+.primary:hover:not(:disabled) { color: white }
+.primary svg { stroke-width: 2.1 }
+.outline { color: var(--secondary); background: var(--surface); border: 1px solid var(--line) }
+.outline:hover:not(:disabled), .mark:hover:not(:disabled) { border-color: var(--edge); background: var(--tint) }
+.outline.icon { width: 39px }
+.soft { background: var(--tint); color: var(--accent-strong) }
+.danger { background: #bb384d }
+.danger:hover:not(:disabled) { color: white; background: #a51f3e }
+.text-link { color: var(--accent-text); font-size: 13px; font-weight: 620; gap: 6px; white-space: nowrap }
+.text-link:hover:not(:disabled) { color: var(--accent-strong); text-decoration: underline; text-underline-offset: 3px }
+.mobile { display: none }
+.violet { --c: #714edd; --t: #f0ecff }
+.blue { --c: #357cdb; --t: #e3f2ff }
+.green { --c: #11896e; --t: #dcf7ed }
+.orange { --c: #c66411; --t: #fff1db }
+.pink { --c: #c7448a; --t: #ffe7f6 }
+.indigo { --c: #4a54c5; --t: #e3eaff }
+
+/* Navigation */
+aside { position: fixed; inset: 0 auto 0 0; display: flex; flex-direction: column; background: var(--surface); border-right: 1px solid var(--line); width: var(--sidebar); padding: 0 16px; overflow-y: auto; z-index: 5 }
+.brand { display: flex; align-items: center; padding: 28px 12px 37px; gap: 10px; font-size: 24px; font-weight: 780; letter-spacing: -.055em }
+.brand-mark { width:36px; height:36px; background:var(--accent-text); mask:url('/orion.svg') center / contain no-repeat }
+.brand .icon { margin-left: auto }
+nav { display: grid; gap: 5px }
+nav button { padding: 12px 14px; gap: 14px; justify-content: start; color: var(--secondary); font-size: 14.5px; border-radius: 9px; min-width: 0; text-align: left; font-weight: 525 }
+nav button svg { width: 19px; height: 19px }
+nav button:hover, .profile:hover { background: var(--bg) }
+nav button[aria-current] { color: var(--accent-text); font-weight: 680; background: var(--tint) }
+nav button[aria-current] svg { stroke-width: 2.05 }
+.nav-rule { border-top: 1px solid var(--line); margin: 24px 10px 21px }
+.course-label { display: flex; align-items: center; justify-content: space-between; padding: 0 4px 8px 13px; color: var(--muted); font-weight: 600; font-size: 13px }
+.course-label .icon { color: var(--muted) }
+.course-nav button { font-size: 14px; padding: 8px 14px 8px 11px; gap: 10px }
+.course-nav button[aria-pressed=true] { color: var(--ink); font-weight: 645 }
+.subject, .profile-icon { width: 29px; height: 29px; display: grid; place-items: center; flex: none; color: var(--c); background: var(--t); border-radius: 8px }
+.subject svg { width: 17px; height: 17px; stroke-width: 2.1 }
+.short { white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.dot { width: 7px; height: 7px; border-radius: 100%; background: var(--accent-text); margin-left: auto; flex-shrink: 0 }
+.upload-side { gap: 9px; border: 1px dashed var(--edge); color: var(--accent-text); margin: 12px 9px 24px; padding: 12px 5px; font-size: 13.5px; border-radius: 9px }
+.upload-side:hover { background: var(--tint); border-color: var(--accent-text) }
+.nav-bottom { margin-top: auto; padding-bottom: 20px }
+.nav-bottom .nav-rule { margin: 14px 8px 16px }
+.profile { gap: 11px; text-align: left; padding: 7px; width: 100%; border-radius: 9px; justify-content: flex-start; overflow-wrap: anywhere }
+.profile-icon { border-radius: 50%; width: 38px; height: 38px; background: var(--tint); color: var(--accent-text) }
+.profile small { display: block; margin-top: 3px; font-size: 11.5px }
+main { margin-left: var(--sidebar) }
+.collapsed .desktop:not(.collapse) { display: none }
+.collapsed main { margin-left: 0 }
+.topbar, .workspace { max-width: 1460px; margin: auto; padding: 0 var(--pad) }
+.topbar { display: flex; gap: 18px; align-items: center; min-height: 84px }
+.topbar strong { font-size: 21px; letter-spacing: -.04em; margin-right: auto; font-weight: 690 }
+.top-divider { height: 20px; width: 1px; background: var(--line); margin-left: -5px }
+.collapse { margin-left: -6px }
+.collapse svg { max-width: 20px; max-height: 20px }
+.today { color: var(--secondary); font-size: 13.5px; gap: 9px; font-weight: 510 }
+.search-button { margin-left: 2px; width: 38px; height: 38px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; margin-right: -6px }
+.workspace { padding-bottom: 48px }
+.banner { position: relative; border-radius: 18px; isolation: isolate; overflow: hidden; display: flex; align-items: center; min-height: clamp(182px, 14.5vw, 224px); margin-bottom: var(--gap) }
+.banner::before { content: ''; position: absolute; inset: 0 0 0 auto; z-index: -1; width: 70%; background: url('/campus.webp') right top/cover no-repeat; mask-image: linear-gradient(to right, transparent, #000 19%) }
+.banner-text { padding: 24px clamp(26px, 2.6vw, 45px); max-width: 60% }
+.semester { display: flex; gap: 12px; align-items: center; letter-spacing: -.01em; font-size: 13px; font-weight: 535; overflow-wrap: anywhere }
+.semester span { font-size: 12px; font-weight: 690; padding: 4px 9px; border-radius: 6px; letter-spacing: .018em }
+.banner h1 { margin: 11px 0 19px; font-size: clamp(37px, 3vw, 49px); letter-spacing: -.052em; font-weight: 710 }
+.banner h1.long { font-size: clamp(29px, 2.4vw, 38px) }
+.hero-action { background: #ffffffed; min-height: 35px; font-size: 13px; padding: 0 13px; box-shadow: 0 1px 3px #0000000e; border-radius: 8px }
+.hero-action:hover:not(:disabled) { background: var(--surface); color: var(--accent-text) }
+.hero-action.icon { width: 36px }
+.grid { display: grid; grid-template-columns: minmax(0, 1.46fr) minmax(362px, 1fr); gap: var(--gap); align-items: start }
+.panel { border: 1px solid var(--line); box-shadow: 0 2px 4px #25245703, 0 1px 2px #25245703; background: var(--surface); padding: 0 var(--card); border-radius: 16px; min-width: 0 }
+.panel-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 22px 0 15px; min-height: 60px }
+.panel-head > button.icon { margin: -4px -6px -4px 0 }
+.count { display: inline-flex; align-items: center; justify-content: center; padding: 3px 7px; border-radius: 6px; background: var(--bg); color: var(--muted); font-size: 12px; line-height: 1.25; letter-spacing: -.01em; font-weight: 620 }
+.row { display: flex; align-items: center; gap: 12px }
+.row-main, .expand { flex: 1; justify-content: flex-start; min-width: 0; text-align: left; gap: 15px }
+.row-main { padding: 14px 0; align-self: stretch }
+.assessment + .assessment, .chapter + .chapter, .grade-row + .grade-row { border-top: 1px solid var(--line) }
+.assessments, .chapters { min-width: 0 }
+.assessments .panel, .chapters .panel, .marks-panel { padding-bottom: 8px }
+.assessments .panel-head, .chapters .panel-head { padding-bottom: 7px }
+.assessment { gap: 12px }
+.date-tile { flex: none; width: 47px; height: 50px; display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--accent-text); background: var(--tint); border-radius: 10px; gap: 2px }
+.date-tile small { color: inherit; text-transform: uppercase; font-size: 10.5px; font-weight: 700; letter-spacing: .055em; line-height: 1.1 }
+.date-tile b { font-size: 19px; line-height: 1.04; letter-spacing: -.04em; font-weight: 715 }
+.unknown { background: var(--bg); color: var(--muted) }
+.details { min-width: 0; overflow-wrap: anywhere }
+.details b, .expand b { display: block; font-size: 15px; font-weight: 635; letter-spacing: -.02em }
+.details small, .details small > span { display: flex; align-items: center; gap: 5px }
+.details small { flex-wrap: wrap; gap: 4px 15px; margin-top: 5px; font-size: 12.5px }
+.details small svg { width: 13px; height: 13px }
+.note { display: block; font-size: 12px; color: var(--secondary); margin-top: 6px; font-weight: 430; line-height: 1.45 }
+.mark { white-space: nowrap; font-size: 12.5px; color: var(--secondary); border: 1px solid var(--line); border-radius: 7px; padding: 7px 10px; gap: 5px; font-weight: 560 }
+.recorded { background: #edf9f6; color: #137c62; border-color: #d9f2ea }
+.edit-row { width: 23px; margin-right: -6px; color: #9497aa }
+.edit-row svg { width: 16px }
+.empty { min-height: 140px; padding: 26px; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 12px; text-align: center; color: var(--muted) }
+.overview .assessments, .overview .assessments .panel, .breakdown { height: 100% }
+.breakdown { display: flex; flex-direction: column; padding-bottom: var(--card); min-height: 328px }
+.info.icon { color: #87899e; width: 22px; height: 22px; margin-left: -5px }
+.chart-area { flex: 1; display: flex; align-items: center; justify-content: space-between; gap: clamp(17px, 2.2vw, 42px); padding: 15px 0 30px }
+.donut { min-width: 0; width: 46%; max-width: 184px; position: relative }
+.donut svg { display: block; width: 100%; transform: rotate(-90deg) }
+.donut > div { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px }
+.donut strong { font-size: clamp(22px, 1.85vw, 30px); font-weight: 710; letter-spacing: -.055em }
+.donut small { font-size: 12px; font-weight: 490 }
+.legend { display: grid; gap: 15px; list-style: none; flex: 1; padding: 0; color: var(--secondary); font-size: 13px; font-weight: 490 }
+.legend li { display: flex; align-items: center; gap: 8px; white-space: nowrap }
+.legend b { color: var(--ink); margin-left: auto; font-size: 13px; font-weight: 650 }
+.legend i { width: 10px; height: 10px; border-radius: 50% }
+.target-note { display: flex; gap: 12px; background: var(--tint); color: var(--accent-strong); align-items: center; padding: 15px; border-radius: 11px; font-size: 13.5px; font-weight: 465; line-height: 1.5 }
+.target-note svg, .target-note b { color: var(--accent-text) }
+.target-note.problem, .warning { background: #fff4e1; color: #865120 }
+.targets { padding-bottom: var(--card) }
+.targets dl { display: grid; gap: 14px; margin: 4px 0 20px; font-size: 13.5px }
+.targets dl div, .preview { display: flex; justify-content: space-between; gap: 12px }
+dt { color: var(--secondary) }
+dd { font-weight: 675 }
+.targets .soft { width: 100% }
+.chapter .row { gap: 14px }
+.check { width: 19px; height: 19px; border: 1.6px solid var(--edge); border-radius: 50%; flex: none }
+.check:hover { border-color: var(--accent-text) }
+.check[aria-checked=true], .check[aria-checked=true]:hover { background: var(--accent-text); border-color: var(--accent-text); color: white }
+.expand { padding: 15px 0; justify-content: space-between; overflow-wrap: anywhere }
+.expand small { display: block; margin-bottom: 4px; font-weight: 500; font-size: 12px }
+.expand b { font-size: 14.5px }
+.expand svg { color: #898ba1 }
+.expand[aria-expanded=true] svg { transform: rotate(180deg) }
+.topics { padding: 0 12px 20px 33px; color: var(--secondary); line-height: 1.65; overflow-wrap: anywhere }
+.topics ul, .evidence ul { padding-left: 18px; margin-bottom: 12px }
+.topics li { margin-bottom: 6px }
+.topics li::marker { color: var(--accent-text) }
+
+/* Course tools */
+.page-heading { display: flex; align-items: center; justify-content: space-between; margin: 10px 0 24px; gap: 18px }
+.page-heading h1:has(select) { font-size: 17px; font-weight: 600; letter-spacing: 0 }
+.page-heading h1 + small { display: block; margin-top: 7px }
+.page-heading > div { min-width: 0 }
+.find { flex-direction: row; align-items: center; border: 1px solid var(--line); border-radius: 9px; padding: 0 11px; gap: 8px; color: var(--muted) }
+.find input { padding: 11px 0; border: none; color: var(--ink) }
+.find:focus-within { box-shadow: 0 0 0 3px var(--tint); border-color: var(--accent-text) }
+.find input:focus { box-shadow: none }
+.assessments .find { margin: 10px 0 }
+.book-grid { grid-template-columns: minmax(380px, 1.15fr) minmax(0, 1fr) }
+.book-grid .targets { align-self: stretch }
+.book-grid .chart-area { justify-content: space-evenly }
+.book-grid .legend { max-width: 216px }
+.marks-panel, .agenda, .notes { margin-top: var(--gap) }
+.grade-row { gap: 25px }
+.grade-row .mark { min-width: 100px }
+.marks-panel > p { margin: 0 0 10px }
+.notes { padding: var(--card); overflow-wrap: anywhere }
+.notes p { white-space: pre-line; margin-top: 10px; color: var(--secondary) }
+.directory { display: grid; gap: 16px }
+.directory.full { grid-template-columns: repeat(auto-fit, minmax(min(375px, 100%), 1fr)) }
+.person { padding: var(--card); display: grid; gap: 14px; align-content: start; font-size: 13.5px; overflow-wrap: anywhere }
+.person-title, .person p, .person a, .contact-links { display: flex; align-items: center; gap: 11px }
+.person-title small { display: block; margin-top: 3px }
+.person-title button { margin-left: auto }
+.person-title .subject { width: 40px; height: 40px; border-radius: 11px }
+.person-title .subject svg { width: 21px; height: 21px }
+.person p { color: var(--secondary); align-items: flex-start }
+.person a, .person p { gap: 8px }
+.person p svg, .person a svg { width: 16px; height: 16px; margin-top: 2px }
+.person a { color: var(--accent-text); font-weight: 560; padding: 5px 0 }
+.person a:hover { text-decoration: underline }
+.contact-links { flex-wrap: wrap; gap: 4px 18px; border-block: 1px solid var(--line); padding: 9px 0 }
+.month { display: grid; grid-template-columns: repeat(7, minmax(0,1fr)); margin-bottom: var(--card); overflow: hidden }
+.month small { text-align: center; padding: 10px 0 14px }
+.month button { min-height: clamp(70px, 6vw, 110px); border: solid var(--line); border-width: 1px 0 0 1px; padding: 10px; flex-direction: column; justify-content: start; align-items: flex-start; gap: 6px; color: var(--secondary); border-radius: 0 }
+.month button:nth-child(7n+1) { border-left: none }
+.month button.outside { color: #898da2; background: var(--bg) }
+.month button:hover { background: var(--bg) }
+.month button.now { color: var(--accent-text); font-weight: 800; text-decoration: underline; text-underline-offset: 4px }
+.month button[aria-pressed=true] { background: var(--tint); box-shadow: inset 0 0 0 1.5px var(--accent-text); border-radius: 8px }
+.events { display: grid; gap: 4px; width: 100% }
+.event { border-radius: 4px; font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; background: var(--t); padding: 4px; text-align: left; color: var(--c) }
+.agenda { padding-bottom: 16px }
+.jump { margin-top: 12px }
+
+/* Dialogs and import review */
+dialog { color: var(--ink); padding: 0; border: 0; overscroll-behavior: contain }
+dialog::backdrop { background: #061a3159; backdrop-filter: blur(3px) }
+.modal { border-radius: 18px; width: min(492px, calc(100% - 30px)); max-height: 90dvh; box-shadow: 0 18px 80px #0b083922 }
+.modal.wide { width: min(630px, calc(100% - 30px)) }
+.modal[open] { animation: arrive .16s ease-out }
+@keyframes arrive { from { transform: translateY(6px); opacity: .6 } }
+.dialog-head { padding: 19px 22px 17px 25px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; background: var(--surface); border-bottom: 1px solid var(--line); z-index: 2 }
+.dialog-head h2 { font-size: 20px }
+.dialog-body { padding: 22px 25px 25px }
+.dialog-body :is(input, select, textarea) { scroll-margin: 95px 0 15px }
+.stack, .prose, .planner { display: flex; flex-direction: column; gap: 16px }
+.stack .hint { margin-block: -3px }
+.form-grid { display: grid; gap: 14px; grid-template-columns: repeat(2, minmax(0, 1fr)) }
+.span { grid-column: 1/-1 }
+.colors { display: flex; gap: 11px; padding: 4px }
+.colors button { width: 22px; height: 22px; border-radius: 50%; background: var(--c) }
+.colors button[aria-pressed=true] { outline: 2px solid var(--c); outline-offset: 2px }
+.form-actions { justify-content: flex-end; margin-top: 5px }
+.form-actions .delete { color: #b7354c; margin-right: auto }
+.error, .warning { padding: 10px 13px; border-radius: 8px; font-size: 13px; overflow-wrap: anywhere }
+.error { background: #fff1f2; color: #a62343 }
+.prose p { color: var(--secondary); overflow-wrap: anywhere }
+.preview, .forecast { padding: 17px; border-radius: 10px; background: var(--tint); color: var(--accent-strong) }
+.forecast { display: flex; justify-content: space-between; gap: 10px; position: sticky; top: 68px; z-index: 1 }
+.forecast b { font-size: 20px; display: block; margin-top: 5px; letter-spacing: -.03em }
+.slider { display: grid; align-items: center; grid-template-columns: minmax(0, 1fr) minmax(70px, 1fr) 54px; gap: 10px; overflow-wrap: anywhere }
+.slider small { display: block; font-size: 11px }
+.slider b { text-align: right }
+.results button { display: flex; width: 100%; justify-content: space-between; padding: 12px 0; text-align: left; overflow-wrap: anywhere }
+.results button + button { border-top: 1px solid var(--line) }
+.results small { display: block; margin-top: 4px }
+.dropzone { display: flex; flex-direction: column; border: 1.5px dashed var(--edge); color: var(--accent-text); background: var(--tint); padding: 42px 10px; border-radius: 14px; gap: 10px; font-size: 16px }
+.dropzone:hover, .dragging { background: var(--tint); border-color: var(--accent-text) }
+.paste { border-top: 1px solid var(--line); padding-top: 14px }
+summary { cursor: pointer; font-weight: 610 }
+.paste textarea, .paste button { margin-top: 12px }
+.review-title, .review-list summary { display: flex; align-items: center; gap: 10px; overflow-wrap: anywhere }
+.review-title { color: var(--secondary); font-size: 13px }
+.review-title button { margin-left: auto }
+.review h3 { font-size: 17px }
+.review .hint { margin-top: -8px }
+.evidence { font-size: 13px; color: var(--secondary) }
+.evidence ul { margin-top: 10px; line-height: 1.65; overflow-wrap: anywhere }
+.review-list { border-top: 1px solid var(--line); padding-top: 18px }
+.review-list h3 { margin-bottom: 8px }
+.review-list .count { vertical-align: middle }
+.review-list .stack { padding: 8px 2px 14px }
+.review-list details { border-bottom: 1px solid var(--line) }
+.review-list summary { font-size: 14px; font-weight: 560; padding: 12px 0 }
+.review-list summary::-webkit-details-marker { display: none }
+.review-list summary small { margin-left: auto; text-align: right; min-width: 85px }
+.review-list [open] summary svg { transform: rotate(180deg) }
+.review-list > button { margin: 13px 0 2px }
+.text-link.remove { align-self: flex-start; color: #b03450 }
+.toast { opacity: 0; transition: opacity .2s; position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%); background: #0b233c; color: white; display: flex; align-items: center; gap: 10px; padding: 12px 18px; border-radius: 12px; font-weight: 540; z-index: 10; pointer-events: none }
+.toast.visible { opacity: 1 }
+
+/* Narrow layouts */
+@media (max-width: 1200px) {
+  :root { --gap: 17px; --pad: 25px; --card: 19px; --sidebar: 216px }
+  aside { padding-inline: 12px }
+  .grid { grid-template-columns: minmax(0, 1.33fr) minmax(340px, 1fr) }
+  .book-grid { grid-template-columns: minmax(350px, 1.15fr) minmax(290px, 1fr) }
+  .details small { column-gap: 9px }
+  .row-main { gap: 12px }
+  .assessment { gap: 8px }
+  .chart-area { gap: 17px }
+  .legend { font-size: 12px }
+  .banner h1.long { font-size: 29px }
+}
+@media (min-width: 881px) and (max-width: 1080px) {
+  .overview .venue { display: none !important }
+  .grid { grid-template-columns: minmax(0, 1.2fr) minmax(300px, 1fr) }
+  .panel-head { gap: 6px }
+  .breakdown .text-link svg, .assessment .edit-row, .mark svg { display: none }
+  h2 { font-size: 16px }
+  .details b { font-size: 14px }
+  .legend li { gap: 6px }
+  .legend { font-size: 12px }
+  .legend i { width: 7px; height: 7px }
+  .donut small { font-size: 10px }
+  .donut strong { font-size: 19px }
+  .chart-area { gap: 12px }
+  .mark { font-size: 12px; padding-inline: 7px }
+  .grade-row { gap: 12px }
+}
+@media (max-width: 960px) {
+  .book-grid, .overview { grid-template-columns: minmax(0,1fr) }
+  .chart-area { justify-content: space-evenly }
+  .legend { max-width: 245px; gap: 17px; font-size: 14px }
+  .legend b { font-size: inherit }
+  .breakdown { height: auto; min-height: auto }
+  .donut small { font-size: 12px }
+  .donut strong { font-size: 24px }
+  .overview .venue { display: inline-flex !important }
+  .donut { max-width: 166px }
+}
+@media (max-width: 880px) {
+  :root { --sidebar: 250px }
+  .desktop, .top-divider { display: none }
+  .mobile { display: inline-flex; margin-left: -5px }
+  .drawer { width: var(--sidebar); max-width: 95vw; max-height: 100dvh; margin: 0 }
+  .drawer aside { position: static; min-height: 100dvh; max-width: 100% }
+  main { margin-left: 0 }
+  .topbar { gap: 13px; min-height: 73px }
+  .search-button { margin-right: -2px }
+  .banner::before { width: 82% }
+}
+@media (max-width: 660px) {
+  :root { --pad: 16px; --card: 17px; --gap: 15px }
+  .today { display: none }
+  .topbar { min-height: 68px; gap: 10px }
+  .topbar strong { font-size: 19px }
+  .topbar .icon { border: none; background: transparent; width: 30px }
+  .topbar .icon svg { max-width: 21px; max-height: 21px }
+  .topbar .primary { min-height: 36px; padding: 0 12px; font-size: 13px; gap: 5px }
+  .banner { min-height: 176px; border-radius: 14px }
+  .banner::before { width: 100%; background-size: auto 100%; background-position: 76% center; mask-image: linear-gradient(90deg, transparent 15%, black 76%) }
+  .banner-text { max-width: 77%; padding: 22px 17px }
+  .semester { font-size: 11px; gap: 7px; flex-wrap: wrap; color: #4d4771 }
+  .semester span { font-size: 10px; padding: 4px 6px }
+  .banner h1 { font-size: 33px; margin: 12px 0 21px }
+  .banner h1.long { font-size: 25px }
+  .hero-action { font-size: 12px; padding: 0 10px; gap: 6px; min-height: 34px }
+  .hero-action.icon { width: 33px }
+  .banner .actions { gap: 7px }
+  .panel { border-radius: 14px }
+  h2 { font-size: 16.5px; gap: 6px }
+  .panel-head { padding: 16px 0 10px; min-height: 48px; gap: 6px }
+  .target-note { font-size: 13px }
+  .details b { font-size: 14px }
+  .details small { font-size: 11.5px }
+  .row-main { padding: 12px 0; gap: 11px }
+  .overview .venue, .assessment .edit-row { display: none !important }
+  .date-tile { width: 42px; height: 46px }
+  .date-tile small { font-size: 9.5px }
+  .date-tile b { font-size: 17px }
+  .mark { font-size: 11.5px; padding: 7px; gap: 3px }
+  .text-link { font-size: 12.5px }
+  .chart-area { padding: 14px 0 22px; gap: 16px }
+  .legend { font-size: 12.5px; gap: 12px }
+  .legend li { gap: 6px }
+  .legend i { width: 8px; height: 8px }
+  .donut strong { font-size: 21px }
+  .donut small { font-size: 10.5px }
+  .expand b { font-size: 14px }
+  .page-heading { flex-wrap: wrap; margin: 8px 0 16px; gap: 12px }
+  .page-heading h1 { font-size: 24px }
+  .page-heading h1:has(select) { font-size: 14px }
+  .page-heading .outline, .calendar .outline { font-size: 12px; padding: 0 10px; min-height: 36px }
+  .grade-row { gap: 10px }
+  .grade-row .mark { min-width: 70px }
+  .grade-row .muted { font-size: 12px }
+  .calendar .actions { gap: 4px }
+  .month button { min-height: 56px; padding: 7px 3px; align-items: center; font-size: 12px }
+  .month small { font-size: 11px }
+  .events { display: flex; justify-content: center; flex-wrap: wrap; gap: 3px }
+  .event { font-size: 0; background: var(--c); border-radius: 50%; width: 6px; height: 6px; padding: 0 }
+  .modal { max-height: 94dvh; border-radius: 14px }
+  .dialog-body { padding: 18px }
+  .dialog-head { padding: 12px 13px 12px 18px }
+  .dialog-head h2 { font-size: 18px }
+  .form-grid { gap: 12px }
+  .form-grid label { min-width: 0 }
+  .forecast { top: 57px; gap: 6px; padding: 10px }
+  .forecast small { font-size: 11px }
+  .forecast b { font-size: 16px }
+  .form-actions { gap: 7px }
+  .form-actions button { font-size: 13px; padding: 0 12px }
+  .toast { font-size: 13px; white-space: nowrap }
+}
+@media (max-width: 372px) {
+  :root { --pad: 10px; --card: 12px }
+  .mark svg, .text-link svg { display: none }
+  .topbar { gap: 6px }
+  .form-grid { grid-template-columns: 1fr }
+  .calendar .icon { width: 23px }
+  .legend { font-size: 11.5px }
+  .dialog-body { padding: 14px }
+  .banner-text { max-width: 85% }
+  .page-heading { flex-direction: column; align-items: start }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important }
+}
+.sample { font-size: 10.5px; padding: 3px 6px; line-height: 1.2; font-weight: 555; color: var(--secondary); background: var(--bg); border-radius: 5px; margin-left: auto }
+.course-nav button[aria-pressed=true] .sample { color: var(--accent-text); background: var(--tint) }
+.course-nav button { padding-right: 8px }
+.review-summary { display: flex; gap: 8px; flex-wrap: wrap; margin: -3px 0 2px }
+.review-summary button { font-size: 12px; color: var(--secondary); padding: 7px 10px; border-radius: 7px; background: var(--bg) }
+.review-summary b { color: var(--accent-text) }
+.review-list { scroll-margin-top: 70px }
+.review-title b { min-width: 0; white-space: nowrap; text-overflow: ellipsis; overflow: hidden }
+.person-title, .details, .review-list summary > span, .subject + div { min-width: 0 }
+.details small > span { overflow-wrap: anywhere; min-width: 0 }
+.overview .assessments .panel { position: relative }
+@media (max-width: 660px) {
+  .spacious::before { mask-image: linear-gradient(to right, transparent 35%, #0004 65%, #000 92%) }
+  .review-summary { gap: 5px }
+  .review-summary button { font-size: 10.5px; padding: 7px; gap: 5px }
+  .review-title { font-size: 12px }
+  .profile small { font-size: 12px }
+}
