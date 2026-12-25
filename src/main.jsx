@@ -12,10 +12,7 @@ import { Store, useDashboard, load, tutorial, personalData, storeKey, dayLabel, 
 import { calculate } from './grades'
 import { parseBackup } from './portability'
 import { Overview, Assessments, ChapterList, Lecturers, Calendar } from './views'
-import { Gradebook } from './progress'
 import { Modals } from './forms'
-import { Resources } from './resources'
-import { StudyPlan } from './study'
 import { buildPlan, pruneStudyHistory } from './study-plan'
 import { Semester } from './semester-view'
 import { activeTerm } from './semester-tools'
@@ -27,13 +24,18 @@ import './theme.css'
 import './extras.css'
 import { archived, cleanAcademics } from './academics'
 import { demoData } from './demo'
-import { Timetable, ArchivePage } from './schedule'
 import { Practice, useExamSim, ExamSimBar } from './practice'
-import { Insights } from './insights-view'
-import { Degree } from './degree-view'
 import { pruneNotes } from './notes-data'
 import { useSwUpdate } from './install'
-const Notes = React.lazy(() => import('./notes.jsx').then(m => ({ default: m.Notes })))
+const lazy = (load, name) => React.lazy(() => load().then(m => ({ default: m[name] })))
+const Gradebook = lazy(() => import('./progress'), 'Gradebook')
+const Resources = lazy(() => import('./resources'), 'Resources')
+const StudyPlan = lazy(() => import('./study'), 'StudyPlan')
+const Timetable = lazy(() => import('./schedule'), 'Timetable')
+const ArchivePage = lazy(() => import('./schedule'), 'ArchivePage')
+const Insights = lazy(() => import('./insights-view'), 'Insights')
+const Degree = lazy(() => import('./degree-view'), 'Degree')
+const Notes = lazy(() => import('./notes.jsx'), 'Notes')
 import { captureSnapshot } from './recovery'
 import { useCloud } from './cloud'
 import { useFocus, FocusBar, Widgets } from './focus'

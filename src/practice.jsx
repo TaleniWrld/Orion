@@ -3,7 +3,6 @@ import { Plus, BookOpen, Pause, Pencil, Play, Timer, Trash2, X, CheckCircle2, Cl
 import { useDashboard, uid, put, percent, todayString, dayLabel } from './model'
 import { progress } from './semester-tools'
 import { reviewCard, archived } from './academics'
-import { renderMarkdown } from './notes.js'
 
 const simKey = 'studyhall:exam-sim'
 
@@ -278,6 +277,12 @@ function ActiveExamPanel() {
 
 export function Practice() {
   const { data, course, open, update, choose, go, examSim } = useDashboard()
+  const [renderMd, setRenderMd] = useState(null)
+  useEffect(() => {
+    let alive = true
+    import('./notes.js').then(m => { if (alive) setRenderMd(() => m.renderMarkdown) })
+    return () => { alive = false }
+  }, [])
   const [papers, setPapers] = useState(Boolean(examSim?.sim))
   useEffect(() => { if (examSim?.sim) setPapers(true) }, [examSim?.sim?.id])
   const [answer, flip] = useState(false)
@@ -342,9 +347,9 @@ export function Practice() {
             const source = (data.notes || []).find(n => n.id === current.noteId)
             return source ? <button type="button" className="text-link" onClick={() => go('Notes', { noteId: source.id })}>From note: {source.title || 'Untitled note'}</button> : null
           })()}
-          <div className="recall-math" dangerouslySetInnerHTML={{ __html: renderMarkdown(current.front) }}/>
+          <div className="recall-math" dangerouslySetInnerHTML={renderMd ? { __html: renderMd(current.front) } : undefined}>{renderMd ? null : current.front}</div>
           {!answer ? <button className="primary" onClick={() => flip(true)}>Reveal answer</button> : <>
-            <div className="recall-answer" dangerouslySetInnerHTML={{ __html: renderMarkdown(current.back) }}/>
+            <div className="recall-answer" dangerouslySetInnerHTML={renderMd ? { __html: renderMd(current.back) } : undefined}>{renderMd ? null : current.back}</div>
             <div className="ratings">{['again', 'hard', 'good', 'easy'].map(r => {
               const next = reviewCard(current, r, today)
               return <button key={r} className="outline" onClick={() => {
