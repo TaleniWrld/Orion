@@ -9,6 +9,8 @@
     "build": "vite build",
     "preview": "vite preview --host 127.0.0.1",
     "test": "node --test",
+    "lint": "eslint .",
+    "e2e": "playwright test",
     "package": "npm test && npm run build && node scripts/package.js",
     "windows": "npm run build && node windows/build.mjs",
     "mac": "npm run build && bash macos/build.sh && ditto -c -k --keepParent output/Orion.app output/Orion-mac.zip"
@@ -28,6 +30,11 @@
     "react-dom": "19.3.0"
   },
   "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@playwright/test": "^1.66.1",
+    "eslint": "^9.39.5",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "globals": "^17.15.1",
     "vite": "8.3.4"
   }
 }

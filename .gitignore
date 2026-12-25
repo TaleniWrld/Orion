@@ -12,6 +12,8 @@ dist/
 *.doc
 *.docx
 .playwright-cli/
+test-results/
+playwright-report/
 output/
 .DS_Store
 *.log

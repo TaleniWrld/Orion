@@ -20,7 +20,7 @@ const toolbarItems = [
 
 export function Notes({ noteTarget }) {
   const { data, update, notify, open, choose, go } = useDashboard()
-  const notes = data.notes ?? []
+  const notes = useMemo(() => data.notes ?? [], [data.notes])
   const [courseFilter, setCourseFilter] = useState('')
   const [query, setQuery] = useState('')
   const [selectedId, setSelectedId] = useState(() => noteTarget?.id
