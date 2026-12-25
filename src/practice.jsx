@@ -284,7 +284,8 @@ export function Practice() {
     return () => { alive = false }
   }, [])
   const [papers, setPapers] = useState(Boolean(examSim?.sim))
-  useEffect(() => { if (examSim?.sim) setPapers(true) }, [examSim?.sim?.id])
+  const simId = examSim?.sim?.id
+  useEffect(() => { if (simId) setPapers(true) }, [simId])
   const [answer, flip] = useState(false)
   const [again, queue] = useState([])
   const [filter, setFilter] = useState('')
