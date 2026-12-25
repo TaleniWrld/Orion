@@ -3,7 +3,7 @@ import { validateResources } from './resource-store.js'
 import { validateStudyPlan } from './study-plan.js'
 import { validateAcademics, shift, weekday } from './academics.js'
 import { validateDegree } from './degree.js'
-import { validateNotes } from './notes.js'
+import { validateNotes } from './notes-data.js'
 import { slots } from './grades.js'
 
 const rules = ['calculus', 'statistics', 'programming', 'learning', 'weighted']
