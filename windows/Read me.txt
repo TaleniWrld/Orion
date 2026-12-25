@@ -1,0 +1,12 @@
+Orion for Windows
+
+Extract all files before opening the app. Choose one way to use it.
+
+1. Double-click Install Orion.cmd to create Orion.exe with the Windows .NET Framework compiler, add a Start menu shortcut and open the app. The launcher uses Microsoft Edge or Chrome in an app window. No administrator account or online service is needed. On managed PCs where scripts are restricted, use option 2.
+2. Open Orion.html directly in Edge or Chrome. The portable app runs offline without installation. Keep the file in the same location.
+
+Use the same browser profile and launch method each time. Your coursework lives in browser storage. Switching profiles or moving the file can open a separate workspace. Export a backup in Settings before moving, clearing browser data or changing installation methods.
+
+To pair devices, export a backup first and choose Settings > Cloud sync. Link a private drive folder. Wait for the ZIP to arrive before connecting your other device. To use the private server, open its website instead. Windows reminders work while Orion is open. Export calendar alerts for use when closed.
+
+To update, back up your data, close Orion and run the new installer. To uninstall, remove Orion from the Start menu and delete %LOCALAPPDATA%\Orion\Planner after saving a backup. Browser storage is separate.

@@ -1,0 +1,121 @@
+:root {
+  --surface: #fff;
+  --accent-strong: color-mix(in srgb, var(--accent-text), black 16%);
+  --tint: color-mix(in srgb, var(--accent-text) 10%, var(--surface));
+  --edge: color-mix(in srgb, var(--accent-text) 32%, var(--surface));
+  --track: #e1eaf2;
+}
+:root[data-mode=dark] {
+  color-scheme: dark;
+  --bg: #061527;
+  --surface: #0e233a;
+  --ink: #f3f9ff;
+  --secondary: #c6d8e8;
+  --muted: #9db6cc;
+  --line: #233d56;
+  --track: #2c4863;
+  --accent-strong: color-mix(in srgb, var(--accent-text), white 10%);
+  --edge: color-mix(in srgb, var(--accent-text) 48%, var(--surface));
+}
+/* Keep the Iris mark legible against the midnight navigation in either mode. */
+:root[data-palette=glacier] aside {
+  --ink:#f4fbff; --secondary:#c2d6e8; --muted:#99b5ce;
+  --accent-text:#86dcff; --bg:#102e4b; --line:#23405a;
+  --tint:#133957; --edge:#426d8e;
+  color:var(--ink); background:#071b31;
+}
+:root[data-palette=glacier] .brand-mark {
+  background:linear-gradient(145deg,#c7f4ff,#82dbff 52%,#4bb7ef);
+}
+:root[data-palette=glacier][data-mode=light] {
+  --tint:#e0f3fe; --edge:#9ecae1;
+}
+:root[data-palette=glacier][data-mode=dark] .primary { color:#06182b }
+:root[data-palette=glacier][data-mode=dark] .primary:hover:not(:disabled) { background:#afeaff }
+:root[data-palette=glacier][data-mode=dark] .check[aria-checked=true]:not(.study-session *) { color:#06182b }
+dialog { background: var(--surface) }
+.primary, .check[aria-checked=true], .check[aria-checked=true]:hover, .switch-row input:checked { background: var(--solid) }
+.primary:hover:not(:disabled) { background: color-mix(in srgb, var(--solid), black 14%) }
+.soft:hover:not(:disabled) { background: color-mix(in srgb, var(--accent-text) 20%, var(--surface)) }
+.study-progress circle:first-child { stroke: var(--track) }
+.study-progress circle:last-child { stroke: var(--accent-text) }
+.banner .actions, .dialog-body .actions { flex-wrap: wrap }
+
+.banner { --hero-text:#191919; --hero-sub:#414141; --hero-chip:#ffffffe6; background:#ededed; box-shadow:inset 0 0 0 1px #00000008 }
+.banner::before { filter:grayscale(1) contrast(1.13) brightness(.99) }
+.banner h1 { color:var(--hero-text) }
+.banner :is(.semester,.semester span,.hero-action,select), .banner.first-course p { color:var(--hero-sub) }
+.banner :is(.semester span,.hero-action,select) { background:var(--hero-chip); border-color:#80808029 }
+:root[data-mode=dark] .banner { --hero-text:#fafafa; --hero-sub:#e2e3e8; --hero-chip:#ffffff13; background:#1b1c23; box-shadow:inset 0 0 0 1px #ffffff17 }
+:root[data-mode=dark] .banner::before {
+  filter:grayscale(1) contrast(1.26) brightness(.55);
+  mask-image:linear-gradient(100deg,transparent 8%,#0003 32%,#000b 67%,#000 100%);
+}
+:root[data-mode=dark] .banner::after {
+  content:''; position:absolute; inset:0; z-index:-1; pointer-events:none;
+  background:linear-gradient(0deg,#12141b61,transparent 42%,#17192157);
+}
+:root[data-mode=dark] .banner :is(.hero-action,select) { box-shadow:inset 0 0 0 1px #ffffff21; backdrop-filter:blur(10px) }
+:root[data-mode=dark] .banner select option { color:var(--ink); background:var(--surface) }
+@media(max-width:700px) {
+  :root[data-mode=dark] .banner::before { mask-image:linear-gradient(100deg,transparent 16%,#0003 52%,#000c 100%) }
+}
+.banner .hero-action:hover:not(:disabled) { color:var(--accent-text); background:var(--surface) }
+:root[data-mode=dark] :is(.violet,.green,.blue,.orange,.indigo,.pink) { --t:color-mix(in srgb, var(--c) 18%, var(--surface)) }
+:root[data-mode=dark] .violet { --c:#b9a5ff }
+:root[data-mode=dark] .green { --c:#65daba }
+:root[data-mode=dark] .blue { --c:#80baff }
+:root[data-mode=dark] .orange { --c:#ffba7c }
+:root[data-mode=dark] .indigo { --c:#a7b6ff }
+:root[data-mode=dark] .pink { --c:#ffa2d4 }
+:root[data-mode=dark] :is(.warning,.target-note.problem,.course-status.risk) { color:#ffcd95; background:#493322 }
+:root[data-mode=dark] .at-risk { color:#ffb983 }
+:root[data-mode=dark] :is(.recorded,.course-status:not(.pending,.risk)) { color:#92ecd1; background:#193c39; border-color:#26514a }
+:root[data-mode=dark] .topic-row:has(input:checked) { color:#88dcbc }
+:root[data-mode=dark] .error { color:#ffadbc; background:#481f32 }
+:root[data-mode=dark] :is(.text-link.remove,.form-actions .delete) { color:#ff9dad }
+:root[data-mode=dark] dialog::backdrop { background:#0007 }
+.appearance { display:grid; gap:14px; padding-bottom:16px; border-bottom:1px solid var(--line) }
+.modes { display:grid; grid-template-columns:repeat(3,1fr); padding:4px; background:var(--bg); border-radius:10px }
+.modes button { padding:9px 2px; color:var(--secondary); border-radius:7px; font-size:13px; gap:5px }
+.modes button[aria-pressed=true] { color:var(--accent-text); background:var(--surface); box-shadow:0 1px 4px #15103620 }
+.swatches { display:flex; gap:10px; align-items:center; flex-wrap:wrap }
+.swatches button { width:29px; height:29px; border-radius:50%; color:white }
+.swatches button[aria-pressed=true] { outline:2px solid var(--accent-text); outline-offset:2px }
+.swatches label { position:relative; display:flex; flex-direction:row; align-items:center; cursor:pointer; padding:6px 10px; border-radius:8px; border:1px solid var(--edge); color:var(--accent-text) }
+.swatches label:focus-within { outline:2px solid var(--accent-text) }
+.swatches input { opacity:0; padding:0; height:100%; position:absolute; inset:0; cursor:pointer }
+.share-preview summary { color:var(--accent-text); cursor:pointer; font-weight:600 }
+.share-preview pre { font-size:12px; white-space:pre-wrap; overflow-wrap:anywhere; padding:12px; background:var(--bg); max-height:230px; overflow:auto }
+.tour .banner { min-height:136px; margin-bottom:20px; border-radius:12px }
+.tour .banner::before { width:100%; background-position:right center; mask-image:linear-gradient(90deg,transparent 15%,black 90%) }
+.tour .banner span { display:grid; place-items:center; color:var(--accent-text); background:var(--surface); width:66px; height:66px; border-radius:19px; margin-left:26px }
+.tour small { color:var(--accent-text); font-weight:650 }
+.tour h3 { margin:8px 0; font-size:21px; line-height:1.25 }
+.tour p,.guide-items p { color:var(--secondary); line-height:1.65 }
+.tour p { min-height:74px }
+.tour-steps { display:flex; gap:5px; margin:12px 0 18px }
+.tour-steps button { flex:1; min-width:0; height:30px }
+.tour-steps button::after { content:''; height:5px; width:100%; background:var(--track); border-radius:7px }
+.tour-steps button:hover::after { background:var(--edge) }
+.tour-steps button[aria-current]::after { background:var(--accent-text) }
+.skip-tour { margin-right:auto }
+.guide .page-heading { flex-wrap:wrap }
+.guide-items { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr)); gap:var(--gap) }
+.guide-items .panel { padding:var(--card); display:flex; flex-direction:column; align-items:flex-start; gap:13px }
+.guide-items h2 svg { color:var(--accent-text) }
+.guide-items button { margin-top:auto }
+@media(max-width:1050px) {
+  .share-hero span { display:none }
+  .share-hero { padding:0; width:35px }
+}
+@media(max-width:410px) {
+  .swatches { gap:8px }
+  .swatches button { width:25px; height:25px }
+  .tour .actions { gap:6px; flex-wrap:wrap }
+  .tour .banner { min-height:96px }
+  .tour .banner span { width:55px; height:55px; margin-left:15px }
+  .tour .primary { padding-inline:10px; font-size:13px }
+  .banner .actions { gap:5px }
+  .banner:not(.semester-hero) .banner-text { max-width:93% }
+}

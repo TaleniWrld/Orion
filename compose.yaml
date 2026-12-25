@@ -1,0 +1,23 @@
+services:
+  studyhall:
+    build: .
+    restart: unless-stopped
+    environment:
+      PUBLIC_ORIGIN: https://${STUDYHALL_DOMAIN:?Set STUDYHALL_DOMAIN}
+      STUDYHALL_TOKEN: ${STUDYHALL_TOKEN:?Set STUDYHALL_TOKEN}
+    volumes:
+      - workspace:/data
+  https:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment:
+      STUDYHALL_DOMAIN: ${STUDYHALL_DOMAIN:?Set STUDYHALL_DOMAIN}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - certificates:/data
+volumes:
+  workspace:
+  certificates:

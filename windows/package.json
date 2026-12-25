@@ -1,0 +1,9 @@
+{
+  "name": "orion-desktop-artwork",
+  "private": true,
+  "version": "1.2.0",
+  "type": "module",
+  "devDependencies": {
+    "@resvg/resvg-js": "2.6.2"
+  }
+}

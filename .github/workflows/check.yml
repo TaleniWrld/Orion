@@ -1,0 +1,93 @@
+name: Check Orion
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Orion-Web
+          path: dist/
+
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run windows
+      - name: Build launcher and verify offline payload
+        shell: cmd
+        working-directory: output/Windows
+        run: |
+          call "Install Orion.cmd" --build-only
+          if errorlevel 1 exit /b 1
+          start "" /wait Orion.exe --verify
+          if errorlevel 1 exit /b 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Orion-Windows
+          path: |
+            output/Windows/Orion.exe
+            output/Windows/Orion.html
+            output/Windows/Read me.txt
+            output/Windows/Third-party notices.txt
+            output/Windows/Install Orion.cmd
+            output/Windows/Orion.cs
+            output/Windows/Orion.ico
+
+  mac:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run mac
+      - run: output/Orion.app/Contents/MacOS/Orion --smoke-test
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Orion-Mac
+          path: output/Orion-mac.zip
+
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.10.2'
+      - run: npm ci
+      - run: npm run build && node mobile/sync-web.mjs
+      - name: Build Android debug APK
+        working-directory: mobile/android
+        run: gradle assembleDebug --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Orion-Android-Debug
+          path: mobile/android/app/build/outputs/apk/debug/app-debug.apk

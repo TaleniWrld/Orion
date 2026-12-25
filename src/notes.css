@@ -1,0 +1,51 @@
+.notes-layout { display: grid; grid-template-columns: minmax(250px, 300px) minmax(0, 1fr); gap: var(--gap); align-items: start }
+.notes-sidebar { display: grid; gap: 12px }
+.notes-sidebar select { width: 100%; max-width: 100%; font-size: 13px }
+.notes-list { display: grid; gap: 6px; max-height: 540px; overflow-y: auto }
+.note-item { display: grid; justify-items: start; text-align: left; gap: 4px; width: 100%; padding: 12px; border-radius: 10px; background: var(--bg); border: 1px solid transparent; overflow-wrap: anywhere }
+.note-item:hover { background: var(--tint) }
+.note-item.active { background: var(--tint); border-color: var(--edge) }
+.note-item b { font-size: 14px }
+.note-item small { font-size: 11.5px; color: var(--accent-strong) }
+.note-snippet { font-size: 12px; color: var(--muted); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden }
+.notes-editor-panel { display: grid; gap: 14px; min-width: 0 }
+.note-header { display: flex; flex-wrap: wrap; align-items: center; gap: 10px }
+.note-title-input { flex: 1 1 280px; min-width: 200px; font-size: 18px; font-weight: 660; letter-spacing: -.025em; padding: 8px 12px }
+.flashcard-btn { min-height: 33px; padding: 0 11px; font-size: 12px; gap: 6px }
+.recall-math { font-size: 21px; font-weight: 660; line-height: 1.4; max-width: 100%; overflow-x: auto }
+.recall-answer { max-width: 100%; overflow-x: auto; line-height: 1.55; text-align: left }
+.recall-math p, .recall-answer p { margin: 4px 0 }
+.recall-math .math-block, .recall-answer .math-block { margin: 8px 0 }
+.note-modes { grid-template-columns: repeat(3, auto) }
+.note-modes button { padding: 6px 10px; font-size: 12px }
+.note-links { display: grid; grid-template-columns: 1fr 1fr; gap: 12px }
+.math-toolbar { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px; border-radius: 9px; background: var(--bg) }
+.math-toolbar button { padding: 5px 9px; font-size: 12px; font-weight: 600; border-radius: 6px; background: var(--surface); border: 1px solid var(--line); color: var(--secondary) }
+.math-toolbar button:hover { background: var(--tint); color: var(--accent-strong); border-color: var(--edge) }
+.note-panes { display: grid; gap: 14px; min-width: 0 }
+.note-panes.mode-split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) }
+.note-textarea { min-height: 360px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; line-height: 1.6 }
+.note-preview { min-height: 360px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 9px; background: var(--bg); overflow-x: auto; overflow-wrap: anywhere; line-height: 1.65 }
+.note-preview h1, .note-preview h2, .note-preview h3 { margin: 14px 0 8px }
+.note-preview h1:first-child, .note-preview h2:first-child, .note-preview h3:first-child { margin-top: 0 }
+.note-preview p, .note-preview ul, .note-preview ol, .note-preview blockquote, .note-preview pre { margin: 8px 0 }
+.note-preview ul, .note-preview ol { padding-left: 22px }
+.note-preview code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; background: var(--surface); padding: 2px 5px; border-radius: 4px }
+.note-preview pre { background: var(--surface); padding: 12px; border-radius: 8px; overflow-x: auto }
+.note-preview pre code { background: none; padding: 0 }
+.note-preview blockquote { border-left: 3px solid var(--accent-text); padding-left: 12px; color: var(--secondary) }
+.note-preview a { color: var(--accent-text); text-decoration: underline }
+.math-block { margin: 12px 0; overflow-x: auto; text-align: center }
+.note-meta { font-size: 12px }
+.note-empty { padding: 48px 16px; display: grid; justify-items: center; gap: 14px; text-align: center }
+@media (max-width: 960px) {
+  .notes-layout { grid-template-columns: minmax(0, 1fr) }
+  .notes-list { max-height: 220px }
+}
+@media (max-width: 720px) {
+  .note-panes.mode-split { grid-template-columns: minmax(0, 1fr) }
+  .note-modes .split-btn { display: none }
+  .note-modes { grid-template-columns: repeat(2, auto) }
+  .note-links { grid-template-columns: 1fr }
+  .note-textarea, .note-preview { min-height: 240px }
+}

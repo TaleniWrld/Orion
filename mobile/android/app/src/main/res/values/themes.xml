@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Orion" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="android:windowBackground">@color/orion_midnight</item>
+        <item name="android:statusBarColor">@color/orion_midnight</item>
+        <item name="android:navigationBarColor">@color/orion_midnight</item>
+    </style>
+</resources>
