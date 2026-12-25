@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react'
+import React, { Suspense, useState, useEffect, useRef } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
   Bell, ListChecks, FolderOpen, BookOpen, CalendarDays, ChartNoAxesCombined, ChartColumn, ClipboardList,
@@ -31,8 +31,9 @@ import { Timetable, ArchivePage } from './schedule'
 import { Practice, useExamSim, ExamSimBar } from './practice'
 import { Insights } from './insights-view'
 import { Degree } from './degree-view'
-import { Notes } from './notes.jsx'
-import { pruneNotes } from './notes'
+import { pruneNotes } from './notes-data'
+import { useSwUpdate } from './install'
+const Notes = React.lazy(() => import('./notes.jsx').then(m => ({ default: m.Notes })))
 import { captureSnapshot } from './recovery'
 import { useCloud } from './cloud'
 import { useFocus, FocusBar, Widgets } from './focus'
@@ -154,6 +155,7 @@ function App({demo,switchDemo}) {
   const examSim = useExamSim(demo||widgetMode)
   const [modal, setModal] = useState(() => !demo && !widgetMode && firstVisit() ? { kind:'tour' } : null)
   const cloud=useCloud(personal,update,demo||widgetMode||storageError,modal)
+  const swUpdate = useSwUpdate()
   // The example is a view behind the guide, never part of a personal save.
   const data = modal?.kind==='tour' && !personal.courses.length ? {...personal,...tutorial} : personal
   const [toast, setToast] = useState('')
@@ -228,7 +230,8 @@ function App({demo,switchDemo}) {
     function onKey(e) {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault()
-        if (!modal) open('search')
+        if (modal?.kind === 'search') close()
+        else if (!modal) open('search')
         return
       }
       if (modal || e.metaKey || e.ctrlKey || e.altKey) return
@@ -283,12 +286,13 @@ function App({demo,switchDemo}) {
         <div className="workspace">
           {storageError && <p role="alert" className="error">Browser storage unavailable. Changes are temporary. Export a backup or <button className="text-link" onClick={() => open('recovery')}>restore a recovery snapshot</button>.</p>}
           {demo&&<div className="demo-bar"><b>Interactive demo</b><span>Changes are temporary</span><button className="text-link" onClick={switchDemo}>Exit demo</button></div>}
+          {swUpdate.updateReady && <button className="alert-banner" onClick={swUpdate.applyUpdate}>New version available · Reload to update</button>}
           {cloud.config&&cloud.status&&<button className="alert-banner" onClick={()=>open('cloud')}>Cloud sync · {cloud.status}</button>}
           {course && <FocusBar/>}
           <ExamSimBar/>
           <AlertBanner/>
           {course || ['Guide','Widgets','Degree','Notes'].includes(page)
-            ? <View key={course?.id || 'empty'} allEntries={allEntries} noteTarget={noteTarget} />
+            ? <Suspense fallback={<div className="panel"><p className="muted">Loading…</p></div>}><View key={course?.id || 'empty'} allEntries={allEntries} noteTarget={noteTarget} /></Suspense>
             : <FirstCourse/>}
         </div>
       </main>

@@ -153,6 +153,7 @@ export function PracticeEditor({ kind, item, topic = '', resource, prefill }) {
       topic: prefill?.topic ?? topic,
       front: prefill?.front ?? (topic ? 'Explain ' + topic + ' in your own words.' : ''),
       back: prefill?.back ?? '',
+      ...(prefill?.noteId ? { noteId: prefill.noteId } : {}),
       gap: 0, reviews: 0, due: todayString(),
     } : {
       paper: prefill?.paper ?? resource?.title ?? '',
@@ -337,6 +338,10 @@ export function Practice() {
             {[...new Set((data.cards || []).filter(c => c.courseId === course.id && c.topic).map(c => c.topic))].map(t => <option key={t}>{t}</option>)}</select></div>
         {current ? <div className="recall">
           <small>{current.topic || course.name}</small>
+          {current.noteId && (() => {
+            const source = (data.notes || []).find(n => n.id === current.noteId)
+            return source ? <button type="button" className="text-link" onClick={() => go('Notes', { noteId: source.id })}>From note: {source.title || 'Untitled note'}</button> : null
+          })()}
           <div className="recall-math" dangerouslySetInnerHTML={{ __html: renderMarkdown(current.front) }}/>
           {!answer ? <button className="primary" onClick={() => flip(true)}>Reveal answer</button> : <>
             <div className="recall-answer" dangerouslySetInnerHTML={{ __html: renderMarkdown(current.back) }}/>

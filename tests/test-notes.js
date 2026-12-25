@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { demoData } from '../src/demo.js'
-import { noteFilename, noteSnippet, pruneNotes, renderMarkdown, validateNotes } from '../src/notes.js'
+import { draftFlashcardFromNote, noteFilename, noteSnippet, pruneNotes, renderMarkdown, validateNotes } from '../src/notes.js'
 import { parseBackup } from '../src/portability.js'
 import { withoutCourse } from '../src/semester.js'
 
@@ -41,4 +41,25 @@ test('validateNotes and pruneNotes reject invalid refs and remove deleted course
   assert.ok(!snippet.includes('$'))
   assert.ok(snippet.includes('[equation]'))
   assert.ok(snippet.includes('f(x)'))
+})
+
+test('draftFlashcardFromNote handles equations, questions, truncation, and noteId links', () => {
+  const courses = [{ id: 'math', chapters: [{ id: 'ch1', topics: ['Chain rule'] }] }]
+  const note = { id: 'n1', courseId: 'math', chapterId: 'ch1', title: 'Chain rule', body: 'Full body text' }
+
+  const eq = draftFlashcardFromNote(note, '$$\\frac{d}{dx} f(g(x))$$', courses, 'math')
+  assert.equal(eq.courseId, 'math')
+  assert.equal(eq.topic, 'Chain rule')
+  assert.equal(eq.front, 'Write or explain: Chain rule')
+  assert.equal(eq.back, '$$\\frac{d}{dx} f(g(x))$$')
+  assert.equal(eq.noteId, 'n1')
+
+  const q = draftFlashcardFromNote(note, 'When does the chain rule apply?', courses, 'math')
+  assert.equal(q.front, 'When does the chain rule apply?')
+
+  const long = draftFlashcardFromNote({ ...note, body: 'x'.repeat(2000) }, '', courses, 'math')
+  assert.equal(long.back.length, 1200)
+  assert.equal(long.front, 'Explain: Chain rule')
+
+  assert.equal(draftFlashcardFromNote({ ...note, courseId: '' }, '', [], ''), null)
 })
