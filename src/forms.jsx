@@ -267,7 +267,7 @@ function QuickCapture({ initialTab = 'note' }) {
       updatedAt: new Date().toISOString(),
     }
     update({ notes: put(data.notes ?? [], note) }, 'Note saved')
-    if (openAfter) go('Notes')
+    if (openAfter) go('Notes', { noteId: note.id })
     else close()
   }
 
@@ -299,7 +299,7 @@ function QuickCapture({ initialTab = 'note' }) {
     {tab === 'note' ? <form className="stack" onSubmit={e => { e.preventDefault(); submitNote(false) }}>
       <label>Course (optional)<select value={courseId} onChange={e => setCourseId(e.target.value)}>
         <option value="">General</option>
-        {data.courses.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
+        {activeCourses.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
       </select></label>
       <label>Title<input value={title} onChange={e => setTitle(e.target.value)} placeholder="Quick summary or formula title"/></label>
       <label>Note (Markdown &amp; LaTeX)<textarea rows="4" value={body} onChange={e => setBody(e.target.value)} placeholder="Jot an idea, derivation or $E=mc^2$…"/></label>
@@ -361,7 +361,7 @@ function SearchAll() {
       ...c.chapters.map(ch => [ch.title, 'Chapter · ' + c.shortName, () => { choose(c.id, 'Chapters'); open('chapter', ch) }, ...ch.topics]),
       ...data.contacts.filter(p => p.courseId === c.id).map(p => [p.name, 'Lecturer · ' + c.shortName, () => { choose(c.id, 'Lecturers'); open('directory') }, p.email]),
     ]),
-    ...(data.notes ?? []).map(n => [n.title || 'Untitled note', 'Note', () => go('Notes'), n.body]),
+    ...(data.notes ?? []).map(n => [n.title || 'Untitled note', 'Note', () => go('Notes', { noteId: n.id }), n.body]),
     ...(data.degree?.modules ?? []).map(m => [m.title, 'Degree · ' + (m.code || m.kind), () => go('Degree'), m.code]),
   ]
 
