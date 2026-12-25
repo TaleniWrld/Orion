@@ -12,12 +12,12 @@ export function useFocus(disabled){
     if(!disabled)try{
       const saved=JSON.parse(localStorage.getItem(key))
       if(saved?.session?.id && typeof saved.session.title==='string'&&Number.isFinite(saved.left))return saved
-    }catch{}
+    }catch{ /* Start without a saved timer */ }
     return null
   })
   function set(value) {
     setTimer(value)
-    if(!disabled)try{if(value)localStorage.setItem(key,JSON.stringify(value));else localStorage.removeItem(key)}catch{}
+    if(!disabled)try{if(value)localStorage.setItem(key,JSON.stringify(value));else localStorage.removeItem(key)}catch{ /* Session only */ }
   }
   return {timer,set}
 }
