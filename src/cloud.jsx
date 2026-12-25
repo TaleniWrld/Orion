@@ -90,6 +90,7 @@ export function useCloud(data,update,disabled,modal){
     window.addEventListener('online',sync)
     window.addEventListener('focus',sync)
     return ()=>{clearTimeout(delay);clearInterval(poll);window.removeEventListener('online',sync);window.removeEventListener('focus',sync)}
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   },[data,disabled,modal,pending,config?.id,config?.origin,config?.revision,config?.hash])
   return {config,status,busy,pending,run,disconnect,disabled,reset}
 }

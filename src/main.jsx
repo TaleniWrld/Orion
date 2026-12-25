@@ -1,4 +1,4 @@
-import React, { Suspense, useState, useEffect, useRef } from 'react'
+import React, { Suspense, useMemo, useState, useEffect, useRef } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
   Bell, ListChecks, FolderOpen, BookOpen, CalendarDays, ChartNoAxesCombined, ChartColumn, ClipboardList,
@@ -61,7 +61,7 @@ function Sidebar({ mobile, setMobile }) {
     const close = () => setMobile(false)
     mq.addEventListener('change', close)
     return () => { mq.removeEventListener('change', close); el.close() }
-  }, [mobile])
+  }, [mobile, setMobile])
   const content = <>
     <div className="brand"><span className="brand-mark" aria-hidden="true"/>Orion
       {mobile && <button className="icon" aria-label="Close menu" onClick={() => setMobile(false)}><X/></button>}
@@ -159,7 +159,10 @@ function App({demo,switchDemo}) {
   const cloud=useCloud(personal,update,demo||widgetMode||storageError,modal)
   const swUpdate = useSwUpdate()
   // The example is a view behind the guide, never part of a personal save.
-  const data = modal?.kind==='tour' && !personal.courses.length ? {...personal,...tutorial} : personal
+  const data = useMemo(
+    () => modal?.kind==='tour' && !personal.courses.length ? {...personal,...tutorial} : personal,
+    [modal?.kind, personal]
+  )
   const [toast, setToast] = useState('')
   const timer = useRef()
   const [mobile, setMobile] = useState(false)
@@ -253,6 +256,7 @@ function App({demo,switchDemo}) {
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [modal, data])
   useEffect(() => {
     if(demo)return
@@ -264,7 +268,7 @@ function App({demo,switchDemo}) {
     }
     window.addEventListener('storage', sync)
     return () => window.removeEventListener('storage', sync)
-  }, [])
+  }, [demo])
 
   useEffect(() => {
     if (demo || widgetMode || storageError || personal.autoBackup === false || !personal.courses.length) return
