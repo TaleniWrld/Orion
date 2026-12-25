@@ -148,6 +148,7 @@ function App({demo,switchDemo}) {
   const protectUnreadableData = useRef(initial.error)
   const [page, setPage] = useState('Semester')
   const [allEntries, setAllEntries] = useState(false)
+  const [noteTarget, setNoteTarget] = useState(null)
   const alerts = useAlerts(personal,demo||widgetMode)
   const focus = useFocus(demo||widgetMode)
   const examSim = useExamSim(demo||widgetMode)
@@ -176,6 +177,7 @@ function App({demo,switchDemo}) {
   }
   function go(target, options) {
     setAllEntries(options?.allEntries ?? false)
+    setNoteTarget(options?.noteId ? { id: options.noteId } : null)
     setModal(null)
     setMobile(false)
     setPage(target)
@@ -286,7 +288,7 @@ function App({demo,switchDemo}) {
           <ExamSimBar/>
           <AlertBanner/>
           {course || ['Guide','Widgets','Degree','Notes'].includes(page)
-            ? <View key={course?.id || 'empty'} allEntries={allEntries} />
+            ? <View key={course?.id || 'empty'} allEntries={allEntries} noteTarget={noteTarget} />
             : <FirstCourse/>}
         </div>
       </main>

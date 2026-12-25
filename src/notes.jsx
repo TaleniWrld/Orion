@@ -1,4 +1,4 @@
-import React, { useMemo, useRef, useState } from 'react'
+import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { Download, Eye, FileText, Layers, Pencil, Plus, Search, Trash2 } from 'lucide-react'
 import 'katex/dist/katex.min.css'
 import { useDashboard, download, put, uid } from './model'
@@ -18,12 +18,19 @@ const toolbarItems = [
   ['Matrix', '\n$$\n\\begin{pmatrix}\na & b \\\\\nc & d\n\\end{pmatrix}\n$$\n'],
 ]
 
-export function Notes() {
+export function Notes({ noteTarget }) {
   const { data, update, notify, open } = useDashboard()
   const notes = data.notes ?? []
   const [courseFilter, setCourseFilter] = useState('')
   const [query, setQuery] = useState('')
-  const [selectedId, setSelectedId] = useState(() => notes[0]?.id ?? null)
+  const [selectedId, setSelectedId] = useState(() => noteTarget?.id
+    ?? notes.reduce((latest, n) => !latest || n.updatedAt > latest.updatedAt ? n : latest, null)?.id ?? null)
+  useEffect(() => {
+    if (!noteTarget) return
+    setSelectedId(noteTarget.id)
+    setCourseFilter('')
+    setQuery('')
+  }, [noteTarget])
   const [mode, setMode] = useState('split') // 'edit' | 'split' | 'preview'
   const [confirmDelete, setConfirmDelete] = useState(false)
   const [selection, setSelection] = useState('')
