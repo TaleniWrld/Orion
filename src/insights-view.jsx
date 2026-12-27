@@ -64,7 +64,7 @@ export function Insights() {
   const [term, setTerm] = useState(() => activeTerm(data))
   const selectedTerm = terms.includes(term) ? term : activeTerm(data)
   const isArchived = data.archivedTerms?.includes(selectedTerm)
-  const now = useMemo(() => new Date(), [data])
+  const now = useMemo(() => new Date(), [])
   const report = useMemo(() => insightsReport(data, selectedTerm, now), [data, selectedTerm, now])
   const forecast = useMemo(() => workloadForecast(data, now, 6), [data, now])
   const [courseFilter, setCourseFilter] = useState('')

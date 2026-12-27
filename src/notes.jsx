@@ -1,8 +1,8 @@
-import React, { useMemo, useRef, useState } from 'react'
+import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { Download, Eye, FileText, Layers, Pencil, Plus, Search, Trash2 } from 'lucide-react'
 import 'katex/dist/katex.min.css'
 import { useDashboard, download, put, uid } from './model'
-import { noteFilename, noteSnippet, renderMarkdown } from './notes'
+import { noteFilename, noteSnippet, renderMarkdown, draftFlashcardFromNote } from './notes'
 import './notes.css'
 
 const toolbarItems = [
@@ -18,12 +18,19 @@ const toolbarItems = [
   ['Matrix', '\n$$\n\\begin{pmatrix}\na & b \\\\\nc & d\n\\end{pmatrix}\n$$\n'],
 ]
 
-export function Notes() {
-  const { data, update, notify, open } = useDashboard()
-  const notes = data.notes ?? []
+export function Notes({ noteTarget }) {
+  const { data, update, notify, open, choose, go } = useDashboard()
+  const notes = useMemo(() => data.notes ?? [], [data.notes])
   const [courseFilter, setCourseFilter] = useState('')
   const [query, setQuery] = useState('')
-  const [selectedId, setSelectedId] = useState(() => notes[0]?.id ?? null)
+  const [selectedId, setSelectedId] = useState(() => noteTarget?.id
+    ?? notes.reduce((latest, n) => !latest || n.updatedAt > latest.updatedAt ? n : latest, null)?.id ?? null)
+  useEffect(() => {
+    if (!noteTarget) return
+    setSelectedId(noteTarget.id)
+    setCourseFilter('')
+    setQuery('')
+  }, [noteTarget])
   const [mode, setMode] = useState('split') // 'edit' | 'split' | 'preview'
   const [confirmDelete, setConfirmDelete] = useState(false)
   const [selection, setSelection] = useState('')
@@ -104,19 +111,11 @@ export function Notes() {
 
   function makeFlashcard() {
     if (!active) return
-    const courseId = active.courseId || data.activeId || data.courses[0]?.id
-    if (!courseId) { notify?.('Add a course first to save flashcards'); return }
-    const course = data.courses.find(c => c.id === courseId)
-    const chapter = course?.chapters.find(ch => ch.id === active.chapterId)
-    const topic = chapter?.topics?.[0] || ''
-    const chosen = selection || active.body.trim()
-    const isEquation = /^\s*(\$\$|\$|\\\(|\\\[)/.test(chosen) || /\\[a-zA-Z]+/.test(chosen)
-    const front = isEquation
-      ? `Write or explain: ${active.title || 'this equation'}`
-      : (chosen.length <= 160 && chosen.includes('?') ? chosen : `Explain: ${active.title || chosen.slice(0, 60)}`)
-    const back = chosen.slice(0, 1200)
-    open('card', null, { prefill: { courseId, topic, front, back } })
+    const prefill = draftFlashcardFromNote(active, selection, data.courses, data.activeId)
+    if (!prefill) { notify?.('Add a course first to save flashcards'); return }
+    open('card', null, { prefill })
   }
+  const linkedCards = active ? (data.cards || []).filter(c => c.noteId === active.id) : []
 
   function exportMd() {
     if (!active) return
@@ -171,6 +170,10 @@ export function Notes() {
               <button type="button" className="outline flashcard-btn" title={selection ? 'Turn selection into a flashcard' : 'Create flashcard from this note'} onClick={makeFlashcard}>
                 <Layers size={14}/><span>{selection ? 'Selection → Card' : 'To card'}</span>
               </button>
+              {!!linkedCards.length && <button type="button" className="text-link" title="Review flashcards linked to this note"
+                onClick={() => linkedCards[0].courseId ? choose(linkedCards[0].courseId, 'Practice') : go('Practice')}>
+                {linkedCards.length} {linkedCards.length === 1 ? 'card' : 'cards'}
+              </button>}
               <button type="button" className="icon" title="Export Markdown" aria-label="Export Markdown" onClick={exportMd}><Download size={16}/></button>
               <button type="button" className={confirmDelete ? 'danger' : 'icon delete'} aria-label="Delete note" onClick={deleteActive}>
                 {confirmDelete ? 'Confirm' : <Trash2 size={16}/>}

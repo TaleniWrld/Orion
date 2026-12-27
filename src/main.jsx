@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react'
+import React, { Suspense, useMemo, useState, useEffect, useRef } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
   Bell, ListChecks, FolderOpen, BookOpen, CalendarDays, ChartNoAxesCombined, ChartColumn, ClipboardList,
@@ -12,10 +12,7 @@ import { Store, useDashboard, load, tutorial, personalData, storeKey, dayLabel, 
 import { calculate } from './grades'
 import { parseBackup } from './portability'
 import { Overview, Assessments, ChapterList, Lecturers, Calendar } from './views'
-import { Gradebook } from './progress'
 import { Modals } from './forms'
-import { Resources } from './resources'
-import { StudyPlan } from './study'
 import { buildPlan, pruneStudyHistory } from './study-plan'
 import { Semester } from './semester-view'
 import { activeTerm } from './semester-tools'
@@ -27,12 +24,18 @@ import './theme.css'
 import './extras.css'
 import { archived, cleanAcademics } from './academics'
 import { demoData } from './demo'
-import { Timetable, ArchivePage } from './schedule'
 import { Practice, useExamSim, ExamSimBar } from './practice'
-import { Insights } from './insights-view'
-import { Degree } from './degree-view'
-import { Notes } from './notes.jsx'
-import { pruneNotes } from './notes'
+import { pruneNotes } from './notes-data'
+import { useSwUpdate } from './install'
+const lazy = (load, name) => React.lazy(() => load().then(m => ({ default: m[name] })))
+const Gradebook = lazy(() => import('./progress'), 'Gradebook')
+const Resources = lazy(() => import('./resources'), 'Resources')
+const StudyPlan = lazy(() => import('./study'), 'StudyPlan')
+const Timetable = lazy(() => import('./schedule'), 'Timetable')
+const ArchivePage = lazy(() => import('./schedule'), 'ArchivePage')
+const Insights = lazy(() => import('./insights-view'), 'Insights')
+const Degree = lazy(() => import('./degree-view'), 'Degree')
+const Notes = lazy(() => import('./notes.jsx'), 'Notes')
 import { captureSnapshot } from './recovery'
 import { useCloud } from './cloud'
 import { useFocus, FocusBar, Widgets } from './focus'
@@ -58,7 +61,7 @@ function Sidebar({ mobile, setMobile }) {
     const close = () => setMobile(false)
     mq.addEventListener('change', close)
     return () => { mq.removeEventListener('change', close); el.close() }
-  }, [mobile])
+  }, [mobile, setMobile])
   const content = <>
     <div className="brand"><span className="brand-mark" aria-hidden="true"/>Orion
       {mobile && <button className="icon" aria-label="Close menu" onClick={() => setMobile(false)}><X/></button>}
@@ -148,13 +151,18 @@ function App({demo,switchDemo}) {
   const protectUnreadableData = useRef(initial.error)
   const [page, setPage] = useState('Semester')
   const [allEntries, setAllEntries] = useState(false)
+  const [noteTarget, setNoteTarget] = useState(null)
   const alerts = useAlerts(personal,demo||widgetMode)
   const focus = useFocus(demo||widgetMode)
   const examSim = useExamSim(demo||widgetMode)
   const [modal, setModal] = useState(() => !demo && !widgetMode && firstVisit() ? { kind:'tour' } : null)
   const cloud=useCloud(personal,update,demo||widgetMode||storageError,modal)
+  const swUpdate = useSwUpdate()
   // The example is a view behind the guide, never part of a personal save.
-  const data = modal?.kind==='tour' && !personal.courses.length ? {...personal,...tutorial} : personal
+  const data = useMemo(
+    () => modal?.kind==='tour' && !personal.courses.length ? {...personal,...tutorial} : personal,
+    [modal?.kind, personal]
+  )
   const [toast, setToast] = useState('')
   const timer = useRef()
   const [mobile, setMobile] = useState(false)
@@ -176,6 +184,7 @@ function App({demo,switchDemo}) {
   }
   function go(target, options) {
     setAllEntries(options?.allEntries ?? false)
+    setNoteTarget(options?.noteId ? { id: options.noteId } : null)
     setModal(null)
     setMobile(false)
     setPage(target)
@@ -226,7 +235,8 @@ function App({demo,switchDemo}) {
     function onKey(e) {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault()
-        if (!modal) open('search')
+        if (modal?.kind === 'search') close()
+        else if (!modal) open('search')
         return
       }
       if (modal || e.metaKey || e.ctrlKey || e.altKey) return
@@ -246,6 +256,7 @@ function App({demo,switchDemo}) {
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [modal, data])
   useEffect(() => {
     if(demo)return
@@ -257,7 +268,7 @@ function App({demo,switchDemo}) {
     }
     window.addEventListener('storage', sync)
     return () => window.removeEventListener('storage', sync)
-  }, [])
+  }, [demo])
 
   useEffect(() => {
     if (demo || widgetMode || storageError || personal.autoBackup === false || !personal.courses.length) return
@@ -281,12 +292,13 @@ function App({demo,switchDemo}) {
         <div className="workspace">
           {storageError && <p role="alert" className="error">Browser storage unavailable. Changes are temporary. Export a backup or <button className="text-link" onClick={() => open('recovery')}>restore a recovery snapshot</button>.</p>}
           {demo&&<div className="demo-bar"><b>Interactive demo</b><span>Changes are temporary</span><button className="text-link" onClick={switchDemo}>Exit demo</button></div>}
+          {swUpdate.updateReady && <button className="alert-banner" onClick={swUpdate.applyUpdate}>New version available · Reload to update</button>}
           {cloud.config&&cloud.status&&<button className="alert-banner" onClick={()=>open('cloud')}>Cloud sync · {cloud.status}</button>}
           {course && <FocusBar/>}
           <ExamSimBar/>
           <AlertBanner/>
           {course || ['Guide','Widgets','Degree','Notes'].includes(page)
-            ? <View key={course?.id || 'empty'} allEntries={allEntries} />
+            ? <Suspense fallback={<div className="panel"><p className="muted">Loading…</p></div>}><View key={course?.id || 'empty'} allEntries={allEntries} noteTarget={noteTarget} /></Suspense>
             : <FirstCourse/>}
         </div>
       </main>

@@ -14,9 +14,43 @@ window.addEventListener('appinstalled', () => {
   readyToInstall = null
   window.dispatchEvent(new Event('studyhall-ready'))
 })
+let waitingWorker = null
+function markWaiting(worker) {
+  if (!worker) return
+  waitingWorker = worker
+  window.dispatchEvent(new Event('studyhall-update'))
+}
 if (import.meta.env.PROD && !native && 'serviceWorker' in navigator) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(error =>
-    console.warn('Offline setup unavailable', error)))
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').then(reg => {
+    if (reg.waiting && navigator.serviceWorker.controller) markWaiting(reg.waiting)
+    reg.addEventListener('updatefound', () => {
+      const installing = reg.installing
+      if (!installing) return
+      installing.addEventListener('statechange', () => {
+        if (installing.state === 'installed' && navigator.serviceWorker.controller) markWaiting(installing)
+      })
+    })
+  }).catch(error => console.warn('Offline setup unavailable', error)))
+}
+
+export function useSwUpdate() {
+  const [updateReady, setUpdateReady] = useState(() => Boolean(waitingWorker))
+  useEffect(() => {
+    const onUpdate = () => setUpdateReady(Boolean(waitingWorker))
+    window.addEventListener('studyhall-update', onUpdate)
+    return () => window.removeEventListener('studyhall-update', onUpdate)
+  }, [])
+  function applyUpdate() {
+    if (!waitingWorker) { location.reload(); return }
+    let reloaded = false
+    navigator.serviceWorker?.addEventListener('controllerchange', () => {
+      if (reloaded) return
+      reloaded = true
+      location.reload()
+    })
+    waitingWorker.postMessage('SKIP_WAITING')
+  }
+  return { updateReady, applyUpdate }
 }
 
 export function InstallApp() {

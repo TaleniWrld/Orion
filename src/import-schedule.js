@@ -21,7 +21,7 @@ export function extractIdentity(text) {
   const lines = linesOf(text).slice(0, 40)
   const explicit = lines.find(line => /^(?:course|module|subject)\s+(?:title|name)\b/i.test(line))
   const labelledCode = lines.find(line => /^(?:course|module|subject)\s+code\b/i.test(line))
-  const heading = lines.find(line => /^(?:course|module)\s+outline\s*(?:[:\-]|for\b)/i.test(line))
+  const heading = lines.find(line => /^(?:course|module)\s+outline\s*(?:[:-]|for\b)/i.test(line))
   const standalone = lines.find(line => line.search(courseCode) === 0 && /[a-z]{2}/i.test(line.replace(courseCode, '')))
   const title = explicit || (heading?.match(courseCode) ? heading : standalone || heading) || ''
   const code = (labelledCode || '').match(courseCode)?.[0] ?? title.match(courseCode)?.[0] ?? ''
@@ -56,7 +56,7 @@ function isoDate(token, defaultYear) {
 
 const clock = /\b([01]?\d|2[0-3])(?:[:h]([0-5]\d)|(?=\s*[ap]m))\s*(am|pm|hrs?)?\b/gi
 function times(line) {
-  const normalized = line.replace(/\b([01]?\d|2[0-3])([0-5]\d)(?=\s*(?:hrs?|\-|to\b))/gi, '$1:$2')
+  const normalized = line.replace(/\b([01]?\d|2[0-3])([0-5]\d)(?=\s*(?:hrs?|-|to\b))/gi, '$1:$2')
     .replace(/(\d:\d\d\s*(?:-|to)\s*)([01]?\d|2[0-3])([0-5]\d)\b/gi, '$1$2:$3')
   const values = [...normalized.matchAll(clock)].map(([, h, m, suffix]) => {
     const hour = /[ap]m/i.test(suffix) ? (+h % 12) + (/pm/i.test(suffix) ? 12 : 0) : +h
